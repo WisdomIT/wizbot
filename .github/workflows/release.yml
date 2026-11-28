@@ -85,6 +85,8 @@ jobs:
           context: .
           target: ${{ matrix.app }}
           push: true
+          # 베이스 이미지(node:22-bookworm-slim)를 매번 새로 받는다 — Node 보안 패치가 빠지지 않게 (#350)
+          pull: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.app }}
